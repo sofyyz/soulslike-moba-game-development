@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-title: "Ruslan Display", "Cormorant SC", Georgia, serif;
+  --font-display: "Cormorant SC", Georgia, serif;
+  --font-body: "Alegreya", Georgia, serif;
+}
+
+html, body, #root { height: 100%; margin: 0; background: #000; overflow: hidden; }
+body { font-family: var(--font-body); }
+.font-display { font-weight: 700; }
+
+.frame {
+  background: linear-gradient(180deg, rgba(24, 17, 16, .92), rgba(8, 6, 7, .94));
+  border: 1px solid rgba(190, 145, 90, .35);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .6), inset 0 0 0 4px rgba(190, 145, 90, .14), 0 10px 40px rgba(0, 0, 0, .6);
+}
+
+.slot {
+  position: relative; display: grid; place-items: center; width: 56px; height: 62px; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #2a1c18, #08060a);
+  border: 1px solid rgba(190, 145, 90, .35);
+}
+.slot.ready { border-color: rgba(255, 190, 100, .85); box-shadow: 0 0 14px rgba(255, 120, 40, .3); }
+.slot .key { position: absolute; left: 3px; bottom: 0; font: 700 12px var(--font-display); color: #ffd890; text-shadow: 0 1px 2px #000; }
+.slot .count { position: absolute; right: 3px; bottom: 0; font: 700 13px var(--font-display); color: #fff; text-shadow: 0 1px 2px #000; }
+
+.kenburns { animation: kb 30s ease-in-out infinite alternate; }
+@keyframes kb { from { transform: scale(1); } to { transform: scale(1.09) translate(-1.5%, -1%); } }
+
+.embers span {
+  position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 50%;
+  background: #ffb060; box-shadow: 0 0 8px 2px #ff5a10; animation: rise linear infinite; opacity: 0;
+}
+@keyframes rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: .9; }
+  60% { transform: translate(40px, -60vh); opacity: .6; }
+  100% { transform: translate(-10px, -105vh); opacity: 0; }
+}
+
+.announce { animation: announce .55s cubic-bezier(.2, .8, .2, 1); }
+@keyframes announce { from { opacity: 0; transform: scale(1.18); letter-spacing: .2em; filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
